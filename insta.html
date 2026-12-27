@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insta Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: #fafafa; padding-bottom: 70px; color: #222; }
+
+    /* Top Bar */
+    .header {
+      position: sticky; top: 0; z-index: 10;
+      background: #fff; border-bottom: 1px solid #dbdbdb;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 22px; font-weight: bold; font-family: cursive; }
+    .header-icons span { font-size: 20px; margin-left: 14px; }
+
+    /* Stories */
+    .stories {
+      display: flex; overflow-x: auto; gap: 12px;
+      padding: 12px 14px; background: #fff; border-bottom: 1px solid #dbdbdb;
+    }
+    .story { text-align: center; min-width: 64px; font-size: 11px; }
+    .story-ring {
+      width: 60px; height: 60px; border-radius: 50%; padding: 2px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      margin-bottom: 4px;
+    }
+    .story-img {
+      width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff;
+      background: #ddd; display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+
+    /* Post Card */
+    .post { background: #fff; border-bottom: 1px solid #dbdbdb; margin-bottom: 10px; }
+    .post-head { display: flex; align-items: center; padding: 10px 12px; gap: 10px; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #5f259f; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold;
+    }
+    .username { font-weight: bold; font-size: 14px; }
+    .post-img {
+      width: 100%; height: 280px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: bold; overflow: hidden;
+    }
+    .post-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .post-actions { padding: 10px 12px 4px; font-size: 22px; display: flex; gap: 14px; align-items: center; }
+    .like-btn { cursor: pointer; user-select: none; }
+    .post-info { padding: 0 12px 12px; font-size: 14px; line-height: 1.4; }
+    .likes-count { font-weight: bold; margin-bottom: 4px; }
+    .comments { color: #555; font-size: 13px; margin-top: 6px; }
+    .comment-box {
+      display: flex; border-top: 1px solid #eee; padding: 8px 12px; gap: 8px;
+    }
+    .comment-box input {
+      flex: 1; border: none; outline: none; font-size: 14px;
+    }
+    .comment-box button {
+      background: none; border: none; color: #0095f6; font-weight: bold; font-size: 14px; cursor: pointer;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid #dbdbdb;
+      display: flex; justify-content: space-around; padding: 10px 0; font-size: 22px;
+      z-index: 15;
+    }
+    .nav-btn { cursor: pointer; user-select: none; }
+
+    /* New Post Modal */
+    .modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.55); z-index: 50;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.active { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 360px;
+      border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-title { font-size: 17px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+    .close-btn { cursor: pointer; font-size: 20px; }
+    .file-label {
+      display: block; text-align: center; padding: 12px;
+      border: 2px dashed #0095f6; border-radius: 8px; color: #0095f6;
+      font-weight: bold; cursor: pointer; font-size: 14px;
+    }
+    #photoInput { display: none; }
+    #preview {
+      width: 100%; height: 200px; object-fit: cover;
+      border-radius: 8px; display: none; background: #eee;
+    }
+    #captionInput {
+      width: 100%; padding: 10px; border: 1px solid #dbdbdb;
+      border-radius: 8px; font-size: 14px; outline: none;
+    }
+    .post-submit-btn {
+      background: #0095f6; color: #fff; border: none;
+      padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">InstaDemo</div>
+    <div class="header-icons">
+      <span>❤️</span>
+      <span>💬</span>
+    </div>
+  </div>
+
+  <div class="stories">
+    <div class="story"><div class="story-ring"><div class="story-img">😎</div></div><div>Your Story</div></div>
+    <div class="story"><div class="story-ring"><div class="story-img">🧑‍💻</div></div><div>rahul</div></div>
+    <div class="story"><div class="story-ring"><div class="story-img">🎧</div></div><div>neha</div></div>
+    <div class="story"><div class="story-ring"><div class="story-img">🏏</div></div><div>amit</div></div>
+    <div class="story"><div class="story-ring"><div class="story-img">🌄</div></div><div>priya</div></div>
+  </div>
+
+  <!-- Posts Container -->
+  <div id="feed">
+    <div class="post">
+      <div class="post-head">
+        <div class="avatar">L</div>
+        <div class="username">my_demo_account</div>
+      </div>
+      <div class="post-img" ondblclick="toggleLike(1)">Double Tap या ❤️ दबाएं</div>
+      <div class="post-actions">
+        <span id="likeBtn1" class="like-btn" onclick="toggleLike(1)">🤍</span>
+        <span>💬</span>
+        <span>📤</span>
+      </div>
+      <div class="post-info">
+        <div class="likes-count"><span id="likes1">120</span> likes</div>
+        <div><b>my_demo_account</b> Acode से बनाया गया Instagram डेमो!</div>
+        <div class="comments" id="comments1"></div>
+      </div>
+      <div class="comment-box">
+        <input type="text" id="input1" placeholder="Add a comment..." />
+        <button onclick="addComment(1)">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Post Modal -->
+  <div class="modal" id="postModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>नया पोस्ट बनाएं</span>
+        <span class="close-btn" onclick="closeModal()">✖</span>
+      </div>
+      <label class="file-label" for="photoInput">📷 गैलरी से फ़ोटो चुनें</label>
+      <input type="file" id="photoInput" accept="image/*" onchange="previewImage(event)" />
+      <img id="preview" alt="Preview" />
+      <input type="text" id="captionInput" placeholder="कैप्शन लिखें..." />
+      <button class="post-submit-btn" onclick="createPost()">Post करें</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <span class="nav-btn">🏠</span>
+    <span class="nav-btn">🔍</span>
+    <span class="nav-btn" onclick="openModal()" title="New Post">➕</span>
+    <span class="nav-btn">🎬</span>
+    <span class="nav-btn">👤</span>
+  </div>
+
+  <script>
+    const state = { 1: { liked: false, count: 120 } };
+    let nextId = 2;
+    let selectedImageData = "";
+
+    function openModal() {
+      document.getElementById('postModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('postModal').classList.remove('active');
+      document.getElementById('preview').style.display = 'none';
+      document.getElementById('preview').src = '';
+      document.getElementById('photoInput').value = '';
+      document.getElementById('captionInput').value = '';
+      selectedImageData = '';
+    }
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        selectedImageData = e.target.result;
+        const img = document.getElementById('preview');
+        img.src = selectedImageData;
+        img.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function createPost() {
+      if (!selectedImageData) {
+        alert('पहले गैलरी से एक फ़ोटो चुनें!');
+        return;
+      }
+      const id = nextId++;
+      const caption = document.getElementById('captionInput').value.trim() || 'नया पोस्ट!';
+      state[id] = { liked: false, count: 0 };
+
+      const postEl = document.createElement('div');
+      postEl.className = 'post';
+      postEl.innerHTML = `
+        <div class="post-head">
+          <div class="avatar">Y</div>
+          <div class="username">you</div>
+        </div>
+        <div class="post-img" ondblclick="toggleLike(${id})">
+          <img src="${selectedImageData}" alt="User Post" />
+        </div>
+        <div class="post-actions">
+          <span id="likeBtn${id}" class="like-btn" onclick="toggleLike(${id})">🤍</span>
+          <span>💬</span>
+          <span>📤</span>
+        </div>
+        <div class="post-info">
+          <div class="likes-count"><span id="likes${id}">0</span> likes</div>
+          <div><b>you</b> ${escapeHtml(caption)}</div>
+          <div class="comments" id="comments${id}"></div>
+        </div>
+        <div class="comment-box">
+          <input type="text" id="input${id}" placeholder="Add a comment..." />
+          <button onclick="addComment(${id})">Post</button>
+        </div>
+      `;
+
+      const feed = document.getElementById('feed');
+      feed.insertBefore(postEl, feed.firstChild);
+      closeModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLike(id) {
+      const btn = document.getElementById('likeBtn' + id);
+      const countEl = document.getElementById('likes' + id);
+      state[id].liked = !state[id].liked;
+      state[id].count += state[id].liked ? 1 : -1;
+      btn.textContent = state[id].liked ? '❤️' : '🤍';
+      countEl.textContent = state[id].count;
+    }
+
+    function addComment(id) {
+      const input = document.getElementById('input' + id);
+      const text = input.value.trim();
+      if (!text) return;
+      const box = document.getElementById('comments' + id);
+      const p = document.createElement('div');
+      p.innerHTML = '<b>you</b> ' + escapeHtml(text);
+      box.appendChild(p);
+      input.value = '';
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+  </script>
+</body>
+</html>
